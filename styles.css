@@ -230,22 +230,64 @@ h1 {
   65%, 100% { transform: translateX(130%); }
 }
 
-@media (min-width: 700px) {
+@media (min-width: 700px) and (orientation: landscape) {
   .page { align-items: center; }
   .card { margin-left: clamp(1rem, 8vw, 9rem); }
 }
 
-@media (max-aspect-ratio: 9 / 16) {
+@media (orientation: portrait) {
+  .page { padding: 1rem 1rem max(0.875rem, env(safe-area-inset-bottom)); }
+
   .backdrop {
-    background-size: auto 128%;
-    background-position: center 56%;
+    height: 100svh;
+    background-repeat: no-repeat;
+    background-size: max(100%, 63.5svh) auto;
+    background-position: 65% bottom;
+    transform: none;
   }
 
   .backdrop::after {
     background:
-      linear-gradient(180deg, rgba(13, 5, 19, 0.04) 12%, rgba(17, 7, 27, 0.28) 38%, rgba(10, 4, 15, 0.8) 68%, rgba(10, 4, 15, 0.98) 100%),
+      linear-gradient(180deg, rgba(13, 5, 19, 0.04) 12%, rgba(17, 7, 27, 0.22) 38%, rgba(10, 4, 15, 0.52) 68%, rgba(10, 4, 15, 0.98) 100%),
       linear-gradient(90deg, rgba(17, 7, 27, 0.52), transparent 65%);
   }
+
+  .card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 1rem clamp(1rem, 5vw, 1.5rem);
+  }
+
+  .eyebrow { margin: 0; }
+  .online-status { grid-area: 1 / 2; margin: 0; }
+  .name-row, .intro, .links, .footer { grid-column: 1 / -1; }
+  .name-row { margin-top: 0.375rem; }
+  h1 { font-size: clamp(2.2rem, 10vw, 2.6rem); }
+  .intro { margin: 0.25rem 0 0.875rem; }
+  .link { min-height: 3.75rem; padding-block: 0.625rem; }
+  .footer { margin-top: 0.75rem; }
+}
+
+@media (orientation: portrait) and (max-height: 740px) {
+  .backdrop {
+    background-size: max(100%, 58svh) auto;
+    background-position: 65% calc(100% - 10svh);
+  }
+
+  .backdrop::after {
+    background:
+      linear-gradient(180deg, rgba(13, 5, 19, 0.04) 12%, rgba(17, 7, 27, 0.35) 58%, #100914 90%),
+      linear-gradient(90deg, rgba(17, 7, 27, 0.52), transparent 65%);
+  }
+
+  .card { padding-block: 0.75rem; }
+  .intro { margin-bottom: 0.5rem; }
+  .footer { margin-top: 0.5rem; }
+}
+
+@media (orientation: portrait) and (min-aspect-ratio: 2 / 3) {
+  .backdrop { background-position: center 60%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
