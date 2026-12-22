@@ -31,9 +31,9 @@ body {
   position: fixed;
   z-index: -2;
   inset: 0;
-  background-image: url("assets/model.png");
+  background-image: url("assets/model.png?v=6f0b1e91");
   background-size: cover;
-  background-position: center 52%;
+  background-position: center 32%;
   transform: scale(1.02);
 }
 
@@ -238,7 +238,7 @@ h1 {
 @media (max-aspect-ratio: 9 / 16) {
   .backdrop {
     background-size: auto 128%;
-    background-position: center 78%;
+    background-position: center 56%;
   }
 
   .backdrop::after {
