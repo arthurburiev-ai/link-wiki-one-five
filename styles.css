@@ -238,7 +238,7 @@ h1 {
 @media (orientation: portrait) {
   .page {
     padding: 1rem;
-    padding-bottom: max(env(safe-area-inset-bottom), clamp(1.625rem, 20svh - 7.5rem, 4rem));
+    padding-bottom: calc(max(env(safe-area-inset-bottom), clamp(1.625rem, 20svh - 7.5rem, 4rem)) + 15px);
   }
 
   .backdrop {
